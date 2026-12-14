@@ -370,7 +370,6 @@ class MusaFormBuilder {
     });
   }
 }
-
 function renderDynamicForm(containerEl, questions = []) {
   if (!containerEl) return;
   if (!Array.isArray(questions) || !questions.length) { containerEl.innerHTML = ""; return; }
@@ -430,7 +429,7 @@ function collectDynamicFormAnswers(containerEl, questions = []) {
 const avisoFormBuilder = new MusaFormBuilder("aviso-form-builder");
 const evFormBuilder = new MusaFormBuilder("ev-form-builder");
 
-function enviarNotificacionPush({ destino = "todos", correo = "", titulo, mensaje, url = "https://lasallebjx.somosmusa.com.mx/admin.html" }) {
+function enviarNotificacionPush({ destino = "todos", correo = "", titulo, mensaje, url = "https://portal.somosmusa.com.mx/" }) {
   fetch("https://api.somosmusa.com.mx/enviar_push.php", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -662,7 +661,6 @@ document.getElementById("logout-btn")?.addEventListener("click", () => {
   });
   signOut(auth);
 });
-
 function actualizarTopbarUsuario() {
   const nombreVisible = currentUserData?.apodo || currentUserData?.nombre || auth.currentUser?.email || "Usuario";
   const inicial = nombreVisible.charAt(0).toUpperCase();
@@ -976,7 +974,6 @@ window.verRespuestasFormularioAviso = (avisoId) => {
       </table></div>`;
   abrirModal("registrations-modal");
 };
-
 // ================= INICIO: FEED COMBINADO (POSTS + AVISOS + NACIONALES) =================
 function cargarInicioCombinado() {
   const cont = document.getElementById("avisos-list");
@@ -1288,7 +1285,6 @@ document.getElementById("aviso-form")?.addEventListener("submit", async (e) => {
   } catch (err) { st.textContent = "Error al publicar."; st.className = "status-msg error"; }
   finally { btn.disabled = false; }
 });
-
 window.registrarMiembroEnEventoAbierto = async (avisoId, eventoId) => {
   if (esSoloLectura() || !eventoId) return;
   const myEmail = (auth.currentUser?.email || "").toLowerCase();
@@ -1580,7 +1576,6 @@ document.getElementById("chat-send-form")?.addEventListener("submit", async (e) 
   await setDoc(doc(db, "chats", activeChatRoomId), { participants, lastSender: myName, lastSenderEmail: myEmail, lastMsg: texto, lastAt: now }, { merge: true });
   if (activeChatOtherEmail) enviarNotificacionPush({ destino: "usuario", correo: activeChatOtherEmail, titulo: `💬 Mensaje de ${myName}`, mensaje: texto.slice(0, 110) });
 });
-
 // ================= ACTIVIDADES Y PASE DE LISTA (SEPARADOS) =================
 function agregarPanelEv(titulo = "", contenido = "") {
   document.getElementById("ev-paneles-empty").style.display = "none";
@@ -1741,7 +1736,7 @@ async function cargarEventosAdmin() {
           <p style="font-size:0.86rem; color:var(--text-muted);">${escHtml(ev.descripcionRapida || "")}</p>
         </div>
         <div class="post-item-actions">
-          <a href="evento.html?id=${encodeURIComponent(ev.id)}" target="_blank" rel="noopener" class="btn outline small">Ver página</a>
+          <a href="https://somosmusa.com.mx/evento.html?id=${encodeURIComponent(ev.id)}" target="_blank" rel="noopener" class="btn outline small">Ver página</a>
           ${!esPasada && !esSoloLectura() ? `<button type="button" class="btn small" ${cupoInfo.lleno ? "disabled" : ""} onclick="abrirRegistroManualEvento('${ev.id}', '${escHtml(ev.titulo)}')">+ Registrar participante</button>` : ""}
           ${puedeGestionar ? `<button type="button" class="btn outline small" onclick="editarEventoAdmin('${ev.id}')">Editar</button>` : ""}
           ${currentUserRole === "master" ? (ev.archivado ? `<button type="button" class="btn outline small" onclick="restaurarEventoAdmin('${ev.id}')">Restaurar</button>` : `<button type="button" class="btn outline small" onclick="archivarEventoAdmin('${ev.id}')">Archivar</button>`) : ""}
@@ -2076,7 +2071,6 @@ window.abrirEscanerInterno = (avisoId, titulo) => { qrScannerMode = "interno"; a
 document.getElementById("scan-undo-btn")?.addEventListener("click", async () => { if (!lastScannedInfo) return; await updateDoc(doc(db, "registros_eventos", lastScannedInfo), { asistio: false }); const reg = currentRegistradosList.find((r) => r.id === lastScannedInfo); if (reg) reg.asistio = false; document.getElementById("scan-result-card").style.display = "none"; if (esAdminOLider()) renderInscritosModalBody(); });
 document.getElementById("scan-next-btn")?.addEventListener("click", () => { document.getElementById("scan-result-card").style.display = "none"; });
 document.getElementById("close-scanner-modal")?.addEventListener("click", async () => { if (qrScanner) { try { await qrScanner.stop(); } catch (e) {} qrScanner = null; } cerrarModal("scanner-modal"); });
-
 // Edición / borrado de eventos y anuncios carrusel
 window.editarEventoAdmin = (id) => {
   if (!esAdminOLider()) return;
@@ -2266,7 +2260,7 @@ document.getElementById("enable-survey-form")?.addEventListener("submit", async 
           esAvisoEncuestaInterna: true,
           actividadOrigenId: actId,
           correosPermitidos,
-          encuestaLink: `encuesta.html?tipo=interna&id=${encodeURIComponent(actId)}`,
+          encuestaLink: `https://somosmusa.com.mx/encuesta.html?tipo=interna&id=${encodeURIComponent(actId)}`,
           enterados: [],
           participantes: [],
           comentarios: [],
@@ -2376,7 +2370,7 @@ function renderMetricasVista() {
           <h3>${escHtml(a.titulo)} <span class="pill-tag qr">ACTIVA</span></h3>
         </div>
         <div class="post-item-actions">
-          <a href="encuesta.html?tipo=${a.tipo}&id=${encodeURIComponent(a.id)}" target="_blank" rel="noopener" class="btn outline small">Abrir encuesta</a>
+          <a href="https://somosmusa.com.mx/encuesta.html?tipo=${a.tipo}&id=${encodeURIComponent(a.id)}" target="_blank" rel="noopener" class="btn outline small">Abrir encuesta</a>
           ${esAdminOLider() ? `<button type="button" class="btn danger small" onclick="deshabilitarEncuesta('${a.tipo}', '${a.id}')">Deshabilitar</button>` : ""}
         </div>
       </div>`).join("") : `<p style="color:var(--text-muted); font-size:0.86rem;">No hay encuestas habilitadas en este momento.</p>`;
@@ -2829,7 +2823,7 @@ async function cargarPostsAdmin() {
         <p style="font-size:0.86rem; color:var(--text-muted);">${escHtml(p.resumen || "")}</p>
       </div>
       <div class="post-item-actions">
-        <a href="post.html?id=${encodeURIComponent(p.id)}" target="_blank" rel="noopener" class="btn outline small">Ver</a>
+        <a href="https://somosmusa.com.mx/post.html?id=${encodeURIComponent(p.id)}" target="_blank" rel="noopener" class="btn outline small">Ver</a>
         ${puedeEditar ? `<button type="button" class="btn outline small" onclick="editarPostAdmin('${p.id}')">Editar</button>` : ""}
         ${esMaster ? (p.archivado ? `<button type="button" class="btn outline small" onclick="restaurarPostAdmin('${p.id}')">Restaurar</button>` : `<button type="button" class="btn outline small" onclick="archivarPostAdmin('${p.id}')">Archivar</button>`) : ""}
         ${esMaster ? `<button type="button" class="btn danger small" onclick="eliminarPostAdmin('${p.id}')">Borrar</button>` : ""}
@@ -3037,7 +3031,7 @@ window.aprobarNuevoMiembro = async (id) => {
   };
   const addedRef = await addDoc(collection(db, "usuarios"), newUserData);
   await sincronizarVerificacionMiembro(addedRef.id, newUserData);
-  await fetch(CREDENTIALS_API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ nombre: n.nombre, correo: n.correo.toLowerCase(), rol: "miembro", password: pass, whatsappGroupUrl: WA_GROUP_LINK, panelUrl: `${window.location.origin}/admin.html` }) }).catch(() => {});
+  await fetch(CREDENTIALS_API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ nombre: n.nombre, correo: n.correo.toLowerCase(), rol: "miembro", password: pass, whatsappGroupUrl: WA_GROUP_LINK, panelUrl: "https://portal.somosmusa.com.mx/" }) }).catch(() => {});
   await deleteDoc(doc(db, "nuevos_miembros", id)); cargarEquipoYBajas();
 };
 window.rechazarNuevoMiembro = async (id) => { if (esAdminOLider() && confirm("¿Rechazar y eliminar esta solicitud?")) { await deleteDoc(doc(db, "nuevos_miembros", id)); cargarEquipoYBajas(); } };
@@ -3069,7 +3063,7 @@ document.getElementById("team-form")?.addEventListener("submit", async (e) => {
     };
     const addedRef = await addDoc(collection(db, "usuarios"), newUserData);
     await sincronizarVerificacionMiembro(addedRef.id, newUserData);
-    await fetch(CREDENTIALS_API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ nombre, correo, rol, password: pass, whatsappGroupUrl: WA_GROUP_LINK, panelUrl: `${window.location.origin}/admin.html` }) }).catch(() => {});
+    await fetch(CREDENTIALS_API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ nombre, correo, rol, password: pass, whatsappGroupUrl: WA_GROUP_LINK, panelUrl: "https://portal.somosmusa.com.mx/" }) }).catch(() => {});
     cerrarModal("team-modal"); cargarEquipoYBajas();
   } catch (err) { st.textContent = "Error: " + err.message; st.className = "status-msg error"; }
   finally { teamSubmitBtn.disabled = false; }
